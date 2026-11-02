@@ -1,6 +1,5 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { DivergenceChart } from "@/components/charts/ProfitSpendChart";
 import { CaseStudyCard } from "@/components/marketing/CaseStudyCard";
 import { CtaBand } from "@/components/marketing/CtaBand";
 import { HeroConsole } from "@/components/marketing/HeroConsole";
@@ -13,7 +12,7 @@ import { Reveal } from "@/components/ui/Reveal";
 import { Section, SectionHeading, Shell, Eyebrow } from "@/components/ui/Section";
 import { caseStudies } from "@/content/caseStudies";
 import { generalFaqs } from "@/content/faqs";
-import { engagementProcess, servicePillars } from "@/content/services";
+import { engagementProcess, includedCapabilities, servicePillars } from "@/content/services";
 import { softwareOutputs } from "@/content/software";
 import { ANALYTICS_EVENTS, tracked } from "@/lib/analytics";
 import {
@@ -55,18 +54,21 @@ const marqueeItems = [
   "No retainer",
 ];
 
-const problems = [
+const feeLadder = [
   {
-    title: "Revenue grows. Profit doesn't.",
-    body: "Spend goes up, the dashboard looks healthy, and the bank balance disagrees. Without real costs in the picture, scale is just a faster way to lose margin.",
+    state: "A month without profit",
+    detail: "No positive eligible profit, no agency fee. We carry that month, not you.",
+    fee: "$0",
   },
   {
-    title: "ROAS doesn't know your costs.",
-    body: "A 4x return is excellent or catastrophic depending on COGS, shipping, fulfilment and fees. The ad platform has never seen any of those numbers.",
+    state: "A profitable month",
+    detail: `${AGENCY_FEE_RATE_LABEL} of eligible profit after ad spend and agreed direct costs, before our fee.`,
+    fee: AGENCY_FEE_RATE_LABEL,
   },
   {
-    title: "Nobody can explain why it changed.",
-    body: "Profit moved. Was it the budget shift, the promotion, the product mix, or the price increase? Without event tracking it stays a debate.",
+    state: "A very profitable month",
+    detail: "The fee stops climbing at the cap, however far profit runs past it.",
+    fee: `${AGENCY_FEE_CAP_LABEL} max`,
   },
 ];
 
@@ -202,56 +204,116 @@ export default function HomePage() {
         </div>
       </div>
 
-      {/* ------------------------------------------------------------- PROBLEM */}
+      {/* -------------------------------------------- PERFORMANCE-BASED MODEL */}
       <Section tone="white" size="md">
         <Shell>
-          <div className="grid gap-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:items-center lg:gap-20">
-            <Reveal>
-              <SectionHeading
-                eyebrow="The gap"
-                title={
-                  <>
-                    Your ad account is not
-                    <br className="hidden sm:block" /> your profit and loss.
-                  </>
-                }
-                lede="Google and Meta optimise toward the outcomes they can see: conversions, revenue, CPA, platform ROAS. They have never seen your COGS, your shipping costs, your fulfilment, or your fees. Most agencies report from inside that same blind spot."
-              />
-              <div className="mt-10 flex flex-col divide-y divide-ink-900/10 border-t border-ink-900/10">
-                {problems.map((problem, i) => (
-                  <div key={problem.title} className="flex gap-5 py-6">
-                    <span className="mt-1 font-mono text-[0.72rem] text-brand-700/60">
-                      0{i + 1}
-                    </span>
-                    <div className="flex flex-col gap-1.5">
-                      <h3 className="text-[1.08rem] font-semibold text-ink-900">{problem.title}</h3>
-                      <p className="max-w-md text-[0.94rem] leading-relaxed text-ink-900/62">
-                        {problem.body}
-                      </p>
+          <Reveal>
+            <SectionHeading
+              eyebrow="Performance-based ad management"
+              title={
+                <>
+                  We run the advertising.
+                  <br className="hidden sm:block" /> You pay us out of the profit.
+                </>
+              }
+              lede="One team takes over Google Ads, Meta Ads, the creative and the onsite conversion work — and is paid from the profit that work produces. If a month doesn't clear a profit, that month costs you nothing in agency fees."
+            />
+          </Reveal>
+
+          <div className="mt-14 grid gap-8 lg:grid-cols-[minmax(0,1.12fr)_minmax(0,1fr)] lg:items-start lg:gap-12">
+            <Reveal delay={80}>
+              <div className="flex flex-col gap-3">
+                <p className="text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-brand-700">
+                  What we manage
+                </p>
+                <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
+                  {includedCapabilities.map((group) => (
+                    <div
+                      key={group.group}
+                      className="rounded-3xl border border-ink-900/10 bg-mist-50 p-6 sm:p-7"
+                    >
+                      <h3 className="text-[1.08rem] font-semibold text-ink-900">{group.group}</h3>
+                      <ul className="mt-4 grid gap-2 sm:grid-cols-2">
+                        {group.items.map((item) => (
+                          <li
+                            key={item}
+                            className="flex items-start gap-2.5 text-[0.9rem] leading-snug text-ink-900/70"
+                          >
+                            <svg
+                              aria-hidden="true"
+                              viewBox="0 0 16 16"
+                              className="mt-[0.2rem] h-3.5 w-3.5 shrink-0 text-brand-700"
+                              fill="none"
+                              stroke="currentColor"
+                              strokeWidth="2"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                            >
+                              <path d="M3 8.5 6.5 12 13 4.5" />
+                            </svg>
+                            {item}
+                          </li>
+                        ))}
+                      </ul>
                     </div>
-                  </div>
-                ))}
+                  ))}
+                </div>
+                <p className="text-[0.88rem] leading-relaxed text-ink-900/60">
+                  Scope is agreed in writing before we start, so there is no argument later about
+                  what the fee covers.
+                </p>
               </div>
             </Reveal>
 
-            <Reveal delay={120}>
-              <div className="relative overflow-hidden rounded-4xl border border-white/10 bg-ink-900 p-7 sm:p-9">
+            <Reveal delay={140}>
+              <div className="relative overflow-hidden rounded-4xl border border-white/10 bg-ink-900 p-7 sm:p-9 lg:sticky lg:top-28">
                 <div
                   aria-hidden="true"
                   className="pointer-events-none absolute -right-20 -top-24 h-64 w-64 rounded-full bg-brand-700/35 blur-[80px]"
                 />
                 <div className="relative">
                   <p className="text-[0.68rem] font-semibold uppercase tracking-[0.2em] text-brand-300">
-                    What that looks like
+                    How we get paid
                   </p>
                   <h3 className="mt-3 max-w-sm text-[1.35rem] leading-snug text-white">
-                    Platform ROAS holds steady. Profit quietly walks out the door.
+                    No profit in a month means no agency fee for that month.
                   </h3>
-                  <DivergenceChart className="mt-6" />
-                  <p className="mt-5 border-t border-white/10 pt-5 text-[0.78rem] leading-relaxed text-white/40">
-                    Illustrative pattern, not client data. It is also the single most common thing we
-                    find when we first connect a store&apos;s real costs.
+
+                  <dl className="mt-7 flex flex-col divide-y divide-white/10 border-y border-white/10">
+                    {feeLadder.map((row) => (
+                      <div key={row.state} className="flex items-baseline justify-between gap-6 py-4">
+                        <dt className="flex flex-col gap-1">
+                          <span className="text-[0.95rem] font-medium text-white">{row.state}</span>
+                          <span className="text-[0.82rem] leading-relaxed text-white/50">
+                            {row.detail}
+                          </span>
+                        </dt>
+                        <dd className="shrink-0 font-display text-[1.5rem] font-semibold leading-none tracking-[-0.03em] text-brand-300">
+                          {row.fee}
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
+
+                  <p className="mt-6 text-[0.86rem] leading-relaxed text-white/60">
+                    No retainer, no setup fee, and no percentage of ad spend — so there is no
+                    incentive for us to spend more than your margin can carry.{" "}
+                    {AGENCY_OFFER_CLARIFICATION}
                   </p>
+
+                  <Link
+                    href="/pricing"
+                    className="group mt-6 inline-flex w-fit items-center gap-2 text-[0.9rem] font-medium text-brand-300 underline-offset-4 transition-colors duration-200 hover:text-white hover:underline"
+                    {...tracked(ANALYTICS_EVENTS.pricingCta, "home_performance_model")}
+                  >
+                    See how the fee is calculated
+                    <span
+                      aria-hidden="true"
+                      className="inline-block transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-1"
+                    >
+                      →
+                    </span>
+                  </Link>
                 </div>
               </div>
             </Reveal>
@@ -356,7 +418,7 @@ export default function HomePage() {
         <Shell>
           <Reveal>
             <SectionHeading
-              eyebrow="What we manage"
+              eyebrow="The four workstreams"
               title="A full ecommerce growth function, not a bid-management service."
               lede="Four workstreams run in parallel for every brand we take on, within a scope agreed before we start. They are not add-ons or upsells — they are the job our fee is paid from."
             />
