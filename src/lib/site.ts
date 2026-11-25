@@ -148,6 +148,7 @@ export const footerNav: { title: string; links: NavItem[] }[] = [
       },
       { label: "Contact", href: "/contact" },
       { label: "Book a Call", href: BOOK_CALL_URL },
+      { label: "Privacy Policy", href: "/privacy-policy" },
     ],
   },
 ];
