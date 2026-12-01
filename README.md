@@ -28,7 +28,7 @@ npm run dev                  # http://localhost:3000
 | Email, Shopify app URL, booking URL, navigation, footer links | `src/lib/site.ts` |
 | Managed service capabilities, pillars, onboarding steps | `src/content/services.ts` |
 | Software modules and screenshot slots | `src/content/software.ts` |
-| Case studies (currently placeholders) | `src/content/caseStudies.ts` |
+| Case studies | `src/content/caseStudies.ts` |
 | FAQs | `src/content/faqs.ts` |
 | Insights articles | `src/content/insights.ts` |
 | Brand colours, type scale, motion | `src/app/globals.css` (`@theme` block) |
@@ -49,13 +49,17 @@ agency fee; a month without positive eligible profit carries no fee. Clients fun
 business costs directly. The standalone ScaleAble Shopify app subscription is a separate offer and
 is not affected by any of this.
 
-## Replacing the placeholder content
+## Case studies
 
-**Case studies.** Everything in `src/content/caseStudies.ts` is illustrative. Replace the
-metrics, chart series and narrative, then set `isPlaceholder: false` — the amber
-"placeholder data" badges disappear automatically across the index and detail pages. Add a
-`quote` object only once you have written client approval. Each study already has its own
-detail page at `/results/[slug]` and is included in the sitemap.
+`src/content/caseStudies.ts` holds the published client case studies. To add one, append a
+study with a unique slug: the story goes in `body` and `conclusion` (the same block format as
+insights, with inline `**bold**`), the figures in `results.rows` (the `primary` row is
+emphasised in the table and shown first on cards), and the store's ScaleAble dashboard
+screenshot goes in `public/brand/`, referenced from `image` with its pixel size. Each study
+gets a card on `/results`, its own detail page at `/results/[slug]` and a sitemap entry; the
+first two also appear on the home page.
+
+## Replacing the placeholder content
 
 **Imagery.** Every image slot renders an `<ImagePlaceholder />` that states what belongs
 there, the recommended pixel size and the aspect ratio. Search for `ImagePlaceholder` to

@@ -1,286 +1,202 @@
+import type { InsightBlock } from "@/content/insights";
+
 /**
- * ---------------------------------------------------------------------------
- * PLACEHOLDER CASE STUDY DATA
- * ---------------------------------------------------------------------------
- * Every record below is illustrative structure only. No client names, logos,
- * testimonials or performance figures here are real.
+ * Client case studies for /results, the home page and the sitemap.
  *
- * To publish a real case study:
- *   1. Replace the metric values, chart series and narrative copy.
- *   2. Set `isPlaceholder: false` — the "placeholder data" badges disappear
- *      automatically across the results index and the detail page.
- *   3. Add a `quote` object only once you have written client approval.
- * ---------------------------------------------------------------------------
+ * Figures come from each store's ScaleAble dashboard for the stated reporting
+ * period, compared with the previous period. `image` is a screenshot of that
+ * dashboard, served from /public/brand.
+ *
+ * `body` and `conclusion` render through ArticleBody, so inline `**bold**` is
+ * supported. Each study gets its own detail page at /results/[slug].
  */
 
-export type CaseMetric = {
+export type CaseResult = {
   label: string;
-  before: string;
-  after: string;
-  delta: string;
-  direction: "up" | "down";
-  /** Whether "up" is the good outcome for this metric. */
-  positive?: boolean;
-  note?: string;
+  value: string;
+  /** Change vs. the previous period, e.g. "+37.3%". */
+  change: string;
+  /** The headline metric: emphasised in the results table and shown first on cards. */
+  primary?: boolean;
 };
 
 export type CaseStudy = {
   slug: string;
-  isPlaceholder: boolean;
   vertical: string;
-  brandLabel: string;
   platform: string;
-  spendBand: string;
-  timeframe: string;
-  channels: string[];
+  /** Reporting window. Also heads the value column of the results table. */
+  period: string;
+  /** Total ad spend across the reporting period. */
+  adSpend: string;
   headline: string;
+  /** Opening paragraph — the hero lede, card summary and meta description. */
   summary: string;
   heroMetric: { value: string; label: string; caption: string };
-  metrics: CaseMetric[];
-  problem: string[];
-  approach: { title: string; body: string }[];
-  outcome: string[];
-  /** Monthly series used by the profit/spend chart on the detail page. */
-  series: {
-    labels: string[];
-    adSpend: number[];
-    contributionProfit: number[];
-    revenue: number[];
-  };
-  quote?: { text: string; attribution: string };
+  /** `width` and `height` are the screenshot's intrinsic pixel size. */
+  image: { src: string; alt: string; width: number; height: number };
+  /** The story between the summary and the results table. */
+  body: InsightBlock[];
+  results: { heading: string; rows: CaseResult[] };
+  /** Closing copy after the results table. */
+  conclusion?: InsightBlock[];
 };
 
 export const caseStudies: CaseStudy[] = [
   {
-    slug: "home-goods-profit-reset",
-    isPlaceholder: true,
-    vertical: "Home & kitchen",
-    brandLabel: "Home & kitchen brand",
+    slug: "furniture-brand-profit-growth",
+    vertical: "Furniture",
     platform: "Shopify",
-    spendBand: "$60k–$90k / month ad spend",
-    timeframe: "7 months",
-    channels: ["Google Ads", "Meta Ads", "Creative", "CRO"],
-    headline: "Revenue was flat for a year. Profit had been falling the whole time.",
+    period: "Jan. 1, 2025 – Nov. 30, 2026",
+    adSpend: "$623,434",
+    headline: "How a furniture brand grew profit 37.3% after it thought it had hit its ceiling",
     summary:
-      "Platform ROAS looked stable at 3.4x while contribution margin quietly eroded. Restructuring Shopping around product-level margin and cutting three unprofitable hero SKUs from paid rotation changed the economics without changing top-line spend.",
+      "When a furniture retailer came to ScaleAble, the team believed it had taken the business about as far as it could. The question was whether spending more to reach the next customer would leave the business with enough profit to make that growth worthwhile.",
     heroMetric: {
-      value: "+68%",
-      label: "Profit",
-      caption: "Same ad budget, different allocation",
+      value: "+37.3%",
+      label: "Estimated profit",
+      caption: "$1,223,765 in estimated profit, $332,670 more than the previous period.",
     },
-    metrics: [
-      { label: "Profit", before: "$142k", after: "$239k", delta: "+68%", direction: "up", positive: true },
-      { label: "Contribution margin", before: "18.4%", after: "27.1%", delta: "+8.7pt", direction: "up", positive: true },
-      { label: "Blended MER", before: "2.9x", after: "3.8x", delta: "+31%", direction: "up", positive: true },
-      { label: "Ad spend", before: "$74k", after: "$76k", delta: "+3%", direction: "up", positive: true, note: "Held broadly flat" },
-    ],
-    problem: [
-      "Google Ads and Meta Ads were both hitting their platform ROAS targets, so nothing looked broken inside the accounts.",
-      "Shopping and Performance Max were pushing budget toward the highest-revenue SKUs, several of which had single-digit contribution margin after shipping and fulfilment.",
-      "No one in the business could answer whether a budget increase in the previous quarter had made or lost money.",
-    ],
-    approach: [
-      {
-        title: "Modelled true cost per product",
-        body: "COGS, shipping, fulfilment, processing fees and packaging were loaded into ScaleAble, producing profit and margin for every SKU rather than a blended store-level number.",
-      },
-      {
-        title: "Rebuilt Shopping around margin tiers",
-        body: "Products were segmented into margin tiers with separate campaigns, budgets and target returns. High-revenue, low-margin SKUs were removed from aggressive bidding entirely.",
-      },
-      {
-        title: "Reset Performance Max control",
-        body: "Asset groups and listing groups were restructured so the campaign could no longer quietly reallocate budget to the products with the best platform ROAS but the worst margin.",
-      },
-      {
-        title: "Tested offers instead of bids",
-        body: "Bundle and AOV testing on the highest-margin range did more for profit than any bid adjustment available in the accounts.",
-      },
-    ],
-    outcome: [
-      "Profit grew while ad spend stayed effectively flat.",
-      "Paid revenue dipped slightly in month two before recovering — visible in ScaleAble, and accepted deliberately because profit was rising.",
-      "Budget decisions moved from monthly ROAS reviews to weekly profit checks with event markers on every change.",
-    ],
-    series: {
-      labels: ["M1", "M2", "M3", "M4", "M5", "M6", "M7"],
-      adSpend: [74, 71, 72, 74, 75, 76, 76],
-      contributionProfit: [142, 138, 163, 188, 206, 224, 239],
-      revenue: [772, 741, 786, 812, 836, 858, 871],
+    image: {
+      src: "/brand/furniture-store.png",
+      alt: "ScaleAble dashboard for the furniture retailer showing $1,223,765 in estimated profit, $5,555,101 in revenue, 59,954 orders and $623,434 in ad spend",
+      width: 1437,
+      height: 693,
     },
+    body: [
+      {
+        type: "p",
+        text: "Over the reporting period, the brand grew revenue to **$5.56 million** and generated **$1.22 million in estimated profit**. That was **$332,670 more profit than the previous period**, an increase of **37.3%**.",
+      },
+      { type: "h2", text: "How we measured growth" },
+      {
+        type: "p",
+        text: "We looked at what the retailer kept from its Shopify sales after accounting for product costs, fulfillment, fees, ad spend, and other business costs. That gave us a way to judge the trade-off as the brand scaled. Reaching more customers could bring down the average return on each advertising dollar and still leave the business earning more overall.",
+      },
+      {
+        type: "p",
+        text: "That’s what the numbers showed. Ad spend rose **261.2%** to **$623,434**. As spend increased, the store generated **$8.91 in revenue for every $1 spent on advertising**, a decline of **56.7%** from the previous period. By that measure alone, performance looked weaker. But the store also handled **50.6% more orders**, and the additional sales more than covered the rise in costs.",
+      },
+    ],
+    results: {
+      heading: "The results",
+      rows: [
+        { label: "Shopify revenue", value: "$5,555,101", change: "+56.5%" },
+        { label: "Orders", value: "59,954", change: "+50.6%" },
+        { label: "Average order value", value: "$92.66", change: "+3.9%" },
+        { label: "Estimated profit", value: "$1,223,765", change: "+37.3%", primary: true },
+      ],
+    },
+    conclusion: [
+      {
+        type: "p",
+        text: "For this retailer, the perceived ceiling came down to what it was willing to trade for growth. Maintaining its previous return on ad spend and growing total profit were two different goals. By measuring what the business actually kept as orders grew, we could see the outcome that mattered to the team when it first came to us: **nearly 40% more profit, even at a lower return per advertising dollar.**",
+      },
+    ],
   },
   {
-    slug: "apparel-scaling-ceiling",
-    isPlaceholder: true,
-    vertical: "Apparel & accessories",
-    brandLabel: "Apparel brand",
+    slug: "fly-fishing-rod-manufacturer-profit-growth",
+    vertical: "Fly fishing",
     platform: "Shopify",
-    spendBand: "$120k–$210k / month ad spend",
-    timeframe: "9 months",
-    channels: ["Meta Ads", "Google Ads", "Creative testing"],
-    headline: "They could scale spend. They just couldn't tell where it stopped working.",
+    period: "Nov. 1, 2025 – Nov. 30, 2026",
+    adSpend: "$152,774",
+    headline: "How a fly fishing rod manufacturer grew profit 77% after years of flat growth",
     summary:
-      "Every budget increase produced more revenue and a slightly worse blended return. Mapping profit against spend in ScaleAble found the ceiling, and creative volume moved it higher instead of guessing at it.",
+      "After more than 20 years in business, a fly fishing rod manufacturer came to ScaleAble with a frustrating problem. Growth had stalled for years under its previous agency. The team was willing to invest more in advertising, but its Google Ads campaigns routinely left budget unspent. Raising the budget made little difference when the campaigns were already spending below it.",
     heroMetric: {
-      value: "+74%",
-      label: "Ad spend",
-      caption: "Contribution margin held within 1.5 points",
+      value: "+76.5%",
+      label: "Estimated profit",
+      caption: "$152,441 in estimated profit, $66,057 more than the previous period.",
     },
-    metrics: [
-      { label: "Ad spend", before: "$121k", after: "$211k", delta: "+74%", direction: "up", positive: true },
-      { label: "Shopify revenue", before: "$498k", after: "$902k", delta: "+81%", direction: "up", positive: true },
-      { label: "Profit", before: "$96k", after: "$178k", delta: "+85%", direction: "up", positive: true },
-      { label: "Contribution margin", before: "19.3%", after: "19.7%", delta: "+0.4pt", direction: "up", positive: true },
-    ],
-    problem: [
-      "Meta was the primary growth channel and creative fatigue was capping how much spend the account could absorb.",
-      "Platform-reported ROAS and blended MER were drifting apart, so in-account performance no longer described the business.",
-      "Scaling decisions were being made monthly, well after margin damage had already happened.",
-    ],
-    approach: [
-      {
-        title: "Established the profit ceiling",
-        body: "Historic spend and profit were plotted together to find the spend level where incremental profit flattened — the real constraint, rather than a ROAS target someone picked.",
-      },
-      {
-        title: "Built a creative testing system",
-        body: "A weekly cadence of new angles, formats and hooks, with clean read-outs at the ad level and a standing rule that nothing scales on platform ROAS alone.",
-      },
-      {
-        title: "Separated brand demand from new demand",
-        body: "Google brand search was isolated so it stopped flattering blended returns, making non-brand acquisition economics visible for the first time.",
-      },
-      {
-        title: "Scaled in measured increments",
-        body: "Budget moved up in controlled steps with event markers, and each step was held until profit confirmed the increase was working.",
-      },
-    ],
-    outcome: [
-      "Ad spend increased significantly while contribution margin stayed within 1.5 points of baseline.",
-      "Creative throughput — not bidding — turned out to be the thing that raised the ceiling.",
-      "Organic and direct revenue rose alongside paid, which the channel view made measurable rather than anecdotal.",
-    ],
-    series: {
-      labels: ["M1", "M2", "M3", "M4", "M5", "M6", "M7", "M8", "M9"],
-      adSpend: [121, 128, 139, 152, 166, 178, 190, 202, 211],
-      contributionProfit: [96, 101, 112, 124, 133, 145, 158, 169, 178],
-      revenue: [498, 527, 578, 631, 686, 738, 792, 851, 902],
+    image: {
+      src: "/brand/fly-fishing-rod-manufacturer.png",
+      alt: "ScaleAble dashboard for the fly fishing rod manufacturer showing $152,441 in estimated profit, $854,217 in revenue, 8,021 orders and $152,774 in ad spend",
+      width: 1442,
+      height: 697,
     },
+    body: [
+      {
+        type: "p",
+        text: "We changed how the brand bid on Google and how it allocated budget across audiences on Meta. Over the reporting period, the business generated **$152,441 in estimated profit, up $66,057 from the previous period**.",
+      },
+      { type: "h2", text: "Why Google Ads was leaving budget unspent" },
+      {
+        type: "p",
+        text: "When we reviewed the account, we found that its return on ad spend (ROAS) targets were restricting where Google could bid competitively. Spend stayed concentrated on a narrow set of familiar searches. That gave the campaigns few opportunities to learn which broader searches or more specific, long-tail queries could also lead to a sale.",
+      },
+      {
+        type: "p",
+        text: "We relaxed the targets and gave the campaigns several months to gather conversion data across a wider range of searches. Then we reintroduced ROAS targets. With more purchase data to guide bidding, we were able to increase spend while setting higher return targets. The client finally had room to put more of its available budget to work.",
+      },
+      { type: "h2", text: "Giving each Meta campaign a clear audience" },
+      {
+        type: "p",
+        text: "On Meta, the issue was audience overlap. Prospective customers, recent visitors, and existing buyers could each end up in multiple campaigns. That made it difficult to tell how much of the prospecting budget was actually reaching people who were new to the brand.",
+      },
+      {
+        type: "p",
+        text: "We restructured the prospecting, retargeting, and retention campaigns to reduce that overlap. With a clearer view of who each campaign reached, we could make more deliberate decisions about how much to invest in finding new anglers, bringing interested shoppers back, and reaching past customers.",
+      },
+    ],
+    results: {
+      heading: "The results",
+      rows: [
+        { label: "Estimated profit", value: "$152,441", change: "+76.5%", primary: true },
+        { label: "Shopify revenue", value: "$854,217", change: "+79.3%" },
+        { label: "Orders", value: "8,021", change: "+55.8%" },
+        { label: "Average order value", value: "$106.50", change: "+15.1%" },
+        { label: "Ad spend", value: "$152,774", change: "+121.2%" },
+      ],
+    },
+    conclusion: [
+      {
+        type: "p",
+        text: "For a brand that once struggled to spend its existing budget, ad investment more than doubled. Customers placed more orders and spent more per order. After accounting for that larger ad investment, product costs, fees, fulfillment, and other configured costs, the business earned **approximately 77% more profit**.",
+      },
+    ],
   },
   {
-    slug: "supplements-subscription-margin",
-    isPlaceholder: true,
-    vertical: "Health & supplements",
-    brandLabel: "Supplements brand",
+    slug: "outdoor-gear-apparel-store-profit-growth",
+    vertical: "Outdoor gear & apparel",
     platform: "Shopify",
-    spendBand: "$40k–$55k / month ad spend",
-    timeframe: "6 months",
-    channels: ["Meta Ads", "Google Ads", "CRO", "Offer strategy"],
-    headline: "Acquisition looked expensive because the offer was wrong, not the targeting.",
+    period: "Feb. 13 – Apr. 26, 2026",
+    adSpend: "$3,160",
+    headline: "How a three-month-old outdoor gear and apparel store grew profit 108.5%",
     summary:
-      "A first-order-only view made paid acquisition look unaffordable. Once repeat contribution was modelled properly, the constraint turned out to be the landing experience and the entry offer.",
+      "When this outdoor gear and apparel retailer came to ScaleAble, it had been in business for just three months. The store had already made its first sales. The next question was how much it could grow and how much of that growth it could keep after costs.",
     heroMetric: {
-      value: "+41%",
-      label: "Contribution margin",
-      caption: "Driven by offer and onsite changes",
+      value: "+108.5%",
+      label: "Estimated profit",
+      caption: "$13,670 in estimated profit, $7,114 more than the previous period.",
     },
-    metrics: [
-      { label: "Contribution margin", before: "14.8%", after: "20.9%", delta: "+41%", direction: "up", positive: true },
-      { label: "Conversion rate", before: "1.62%", after: "2.31%", delta: "+43%", direction: "up", positive: true },
-      { label: "Average order value", before: "$48", after: "$67", delta: "+40%", direction: "up", positive: true },
-      { label: "Blended CPA", before: "$38", after: "$31", delta: "−18%", direction: "down", positive: true },
-    ],
-    problem: [
-      "Paid acquisition was judged on first-order return, which made almost every campaign look like a loss.",
-      "The primary landing page sent all traffic to a single low-priced entry product with thin margin.",
-      "Google and Meta were optimising toward cheap conversions, which pulled the mix further toward the least profitable SKU.",
-    ],
-    approach: [
-      {
-        title: "Rebuilt the entry offer",
-        body: "Bundles and a higher-value starter set replaced the single low-margin entry product as the primary paid destination.",
-      },
-      {
-        title: "Fixed the landing experience",
-        body: "Page structure, proof placement, offer clarity and mobile checkout friction were reworked before any further budget went in.",
-      },
-      {
-        title: "Re-pointed platform optimisation",
-        body: "Conversion actions and value rules were changed so both platforms optimised toward higher-contribution purchases rather than cheapest conversions.",
-      },
-      {
-        title: "Tracked repeat contribution",
-        body: "Repeat purchase behaviour was modelled into contribution so acquisition targets reflected the actual economics instead of first order only.",
-      },
-    ],
-    outcome: [
-      "Contribution margin improved substantially without increasing spend.",
-      "Higher AOV made previously unaffordable audiences profitable.",
-      "Onsite conversion work produced more margin than any in-platform optimisation that month.",
-    ],
-    series: {
-      labels: ["M1", "M2", "M3", "M4", "M5", "M6"],
-      adSpend: [41, 42, 44, 48, 52, 55],
-      contributionProfit: [31, 34, 41, 49, 57, 64],
-      revenue: [209, 218, 241, 267, 289, 306],
+    image: {
+      src: "/brand/outdoor-gear-apparel.png",
+      alt: "ScaleAble dashboard for the outdoor gear and apparel store showing $13,670 in estimated profit, $68,885 in revenue, 617 orders and $3,160 in ad spend",
+      width: 1917,
+      height: 942,
     },
-  },
-  {
-    slug: "outdoor-equipment-channel-halo",
-    isPlaceholder: true,
-    vertical: "Outdoor equipment",
-    brandLabel: "Outdoor equipment brand",
-    platform: "Shopify",
-    spendBand: "$90k–$95k / month ad spend",
-    timeframe: "5 months",
-    channels: ["Google Ads", "Meta Ads", "Measurement"],
-    headline: "Cutting spend to protect margin was making the whole business smaller.",
-    summary:
-      "Paid pullbacks improved in-platform efficiency and reduced total profit. Charting ad spend against organic and direct revenue showed how much non-paid demand the advertising was creating.",
-    heroMetric: {
-      value: "+29%",
-      label: "Organic + direct revenue",
-      caption: "Measured alongside a paid budget increase",
-    },
-    metrics: [
-      { label: "Organic + direct revenue", before: "$186k", after: "$240k", delta: "+29%", direction: "up", positive: true },
-      { label: "Blended MER", before: "3.1x", after: "3.6x", delta: "+16%", direction: "up", positive: true },
-      { label: "Profit", before: "$118k", after: "$167k", delta: "+42%", direction: "up", positive: true },
-      { label: "Platform ROAS", before: "4.2x", after: "3.7x", delta: "−12%", direction: "down", positive: false, note: "Deliberately accepted" },
-    ],
-    problem: [
-      "Every time budget was cut to defend platform ROAS, total revenue fell further than the paid channel alone explained.",
-      "Organic and direct performance was reported separately, so the relationship with paid spend was invisible.",
-      "The business was optimising a single channel while the P&L was moving in the other direction.",
-    ],
-    approach: [
+    body: [
       {
-        title: "Charted channels against spend",
-        body: "Paid, organic, direct and unknown revenue were plotted alongside ad spend to make the interaction between channels measurable.",
+        type: "p",
+        text: "From February 13 through April 26, 2026, the store generated **$68,885 in revenue and $13,670 in estimated profit**. That was **$7,114 more profit than the previous period**, more than doubling what the business earned.",
+      },
+      { type: "h2", text: "Where the growth came from" },
+      {
+        type: "p",
+        text: "Two things changed at the same time. The store received **617 orders**, nearly twice as many as in the previous period. Customers also spent more each time they checked out. Average order value rose from about **$72 to $112**, a 55.7% increase. Together, those gains helped the retailer more than triple its revenue.",
       },
       {
-        title: "Ran a controlled spend test",
-        body: "Budget was increased in a defined window with event markers, and the effect on every channel — not just paid — was reviewed against profit.",
-      },
-      {
-        title: "Rewrote the reporting standard",
-        body: "Platform ROAS was demoted to a diagnostic. Profit and blended MER became the numbers the team managed against.",
-      },
-      {
-        title: "Reallocated brand budget",
-        body: "Brand search spend was reduced where it was capturing demand the business already owned, freeing budget for genuine acquisition.",
+        type: "p",
+        text: "For a store this young, the revenue figure told only part of the story. We looked at what remained after product costs and advertising. The store recorded **$55,215 in total costs**, including **$3,160 in ad spend**. Costs grew faster than revenue, so the store kept a smaller share of each sales dollar. Even at that lower margin, estimated profit rose from **$6,556 to $13,670**.",
       },
     ],
-    outcome: [
-      "Platform ROAS fell and profit rose — a trade the business could only justify because it was measurable.",
-      "Organic and direct revenue moved with paid spend in a way the team could finally quantify.",
-      "Reporting arguments stopped, because everyone was looking at the same profit number.",
-    ],
-    series: {
-      labels: ["M1", "M2", "M3", "M4", "M5"],
-      adSpend: [78, 84, 89, 93, 95],
-      contributionProfit: [118, 127, 142, 157, 167],
-      revenue: [552, 594, 641, 683, 712],
+    results: {
+      heading: "Results at a glance",
+      rows: [
+        { label: "Estimated profit", value: "$13,670", change: "+108.5%", primary: true },
+        { label: "Shopify revenue", value: "$68,885", change: "+204.9%" },
+        { label: "Orders", value: "617", change: "+95.9%" },
+        { label: "Average order value", value: "$111.65", change: "+55.7%" },
+      ],
     },
   },
 ];
@@ -288,10 +204,3 @@ export const caseStudies: CaseStudy[] = [
 export function getCaseStudy(slug: string) {
   return caseStudies.find((study) => study.slug === slug);
 }
-
-/** Aggregate figures shown on the results index. Illustrative until real data replaces them. */
-export const resultsHighlights: { value: string; label: string; sub: string }[] = [
-  { value: "Profit", label: "is the scoreboard", sub: "Not platform ROAS, not attributed revenue" },
-  { value: "SKU-level", label: "budget decisions", sub: "Margin tiers drive spend allocation" },
-  { value: "Weekly", label: "profit review cadence", sub: "Event markers on every material change" },
-];

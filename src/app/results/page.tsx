@@ -3,7 +3,6 @@ import { CaseStudyCard } from "@/components/marketing/CaseStudyCard";
 import { CtaBand } from "@/components/marketing/CtaBand";
 import { PageHero } from "@/components/marketing/PageHero";
 import { Button } from "@/components/ui/Button";
-import { PlaceholderNote } from "@/components/ui/PlaceholderNote";
 import { Reveal } from "@/components/ui/Reveal";
 import { Section, SectionHeading, Shell } from "@/components/ui/Section";
 import { caseStudies } from "@/content/caseStudies";
@@ -41,7 +40,6 @@ const measurementStandards = [
 
 export default function ResultsPage() {
   const [featured, ...rest] = caseStudies;
-  const hasPlaceholders = caseStudies.some((study) => study.isPlaceholder);
 
   return (
     <>
@@ -78,32 +76,17 @@ export default function ResultsPage() {
         ]}
       />
 
-      {hasPlaceholders ? (
-        <div className="border-b border-signal-400/25 bg-signal-400/8">
-          <Shell className="flex flex-col gap-3 py-5 sm:flex-row sm:items-center sm:justify-between">
-            <PlaceholderNote tone="light" />
-            <p className="text-[0.82rem] leading-relaxed text-ink-900/60">
-              Structure and layout are production-ready. Swap the data in{" "}
-              <code className="rounded bg-ink-900/6 px-1.5 py-0.5 font-mono text-[0.78rem]">
-                src/content/caseStudies.ts
-              </code>{" "}
-              and set <code className="rounded bg-ink-900/6 px-1.5 py-0.5 font-mono text-[0.78rem]">isPlaceholder: false</code>.
-            </p>
-          </Shell>
-        </div>
-      ) : null}
-
       {/* -------------------------------------------------------- FEATURED */}
       <Section tone="mist" size="md">
         <Shell>
           <Reveal>
-            <CaseStudyCard study={featured} tone="light" featured />
+            <CaseStudyCard study={featured} tone="light" featured showImage />
           </Reveal>
 
           <div className="mt-6 grid gap-6 lg:grid-cols-2">
             {rest.map((study, i) => (
               <Reveal key={study.slug} delay={i * 80} className="h-full">
-                <CaseStudyCard study={study} tone="light" className="h-full" />
+                <CaseStudyCard study={study} tone="light" showImage className="h-full" />
               </Reveal>
             ))}
           </div>
